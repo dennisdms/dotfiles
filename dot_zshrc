@@ -28,7 +28,7 @@ eval "$(fzf --zsh)"
 eval "$(atuin init zsh)"
 
 # sops: age key from Vaultwarden (needs `rbw unlock`)
-export SOPS_AGE_KEY_CMD='rbw get --folder Dev --full "Homelab Encryption Key"'
+export SOPS_AGE_KEY_CMD='rbw get --folder Dev --full "Homelab SOPS age key"'
 
 # source local .zshrc
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
