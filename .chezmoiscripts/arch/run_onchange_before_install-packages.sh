@@ -23,6 +23,7 @@ sudo pacman -S --needed --noconfirm \
   pnpm \
   nodejs \
   jq \
+  ffmpeg \
   wl-clipboard \
   npm \
   zoxide \
@@ -49,6 +50,7 @@ sudo pacman -S --needed --noconfirm \
   obsidian \
   openscad \
   qbittorrent \
+  vlc \
   spotify-launcher \
   nvtop \
   power-profiles-daemon \
@@ -63,7 +65,8 @@ paru -S --needed --noconfirm --mflags --nocheck \
   herdr-bin \
   herdr-app-desktop-bin \
   pi-coding-agent-bin \
-  en-croissant-bin
+  en-croissant-bin \
+  jellyfin-desktop
 
 # tea (Gitea CLI)
 if ! command -v tea &>/dev/null && [ ! -x "$HOME/.local/bin/tea" ]; then

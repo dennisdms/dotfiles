@@ -32,6 +32,7 @@ sudo apt-get install -y \
   atuin \
   zoxide \
   jq \
+  ffmpeg \
   zip \
   unzip \
   build-essential \
