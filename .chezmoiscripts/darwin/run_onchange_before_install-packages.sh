@@ -27,7 +27,6 @@ brew "jq"
 brew "ffmpeg"
 brew "bash"
 brew "zoxide"
-brew "herdr"
 brew "cloudflared"
 brew "pi-coding-agent"
 brew "ollama", start_service: true

@@ -15,25 +15,18 @@ managed='{
   "attribution": {
     "commit": "",
     "pr": ""
-  },
-  "hooks": {
-    "SessionStart": [
-      { "hooks": [{ "type": "command", "command": "bash ~/.claude/herdr-session-title.sh" }] }
-    ],
-    "Stop": [
-      { "hooks": [{ "type": "command", "command": "bash ~/.claude/herdr-session-title.sh" }] }
-    ]
   }
 }'
 
 current=$(cat)
 [ -n "$current" ] || current='{}'
 
-# Union hook lists so hooks other tools register survive.
+# Drop the retired herdr session-title hook; other hooks are left alone.
 printf '%s\n' "$current" | jq --argjson managed "$managed" '
-  (.hooks // {}) as $hooks
-  | . * ($managed | del(.hooks))
-  | .hooks = reduce ($managed.hooks | to_entries[]) as $e ($hooks;
-      .[$e.key] = ((.[$e.key] // []) as $have
-        | $have + [$e.value[] | select(. as $x | any($have[]; . == $x) | not)]))
+  . * $managed
+  | if .hooks then
+      .hooks |= (map_values(map(select(any(.hooks[]?; .command? // "" | test("herdr-session-title")) | not)))
+        | with_entries(select(.value != [])))
+      | if .hooks == {} then del(.hooks) else . end
+    else . end
 '

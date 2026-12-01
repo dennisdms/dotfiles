@@ -62,8 +62,7 @@ paru -S --needed --noconfirm --mflags --nocheck \
   nordvpn-bin \
   visual-studio-code-bin \
   shellcheck-bin \
-  herdr-bin \
-  herdr-app-desktop-bin \
+  herdr-app-bin \
   pi-coding-agent-bin \
   en-croissant-bin \
   jellyfin-desktop
