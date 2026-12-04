@@ -24,6 +24,7 @@ sudo pacman -S --needed --noconfirm \
   nodejs \
   jq \
   ffmpeg \
+  immich-go \
   wl-clipboard \
   npm \
   zoxide \
