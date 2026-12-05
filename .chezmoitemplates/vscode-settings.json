@@ -44,9 +44,23 @@
   "workbench.editor.limit.value": 10,
   "workbench.editor.wrapTabs": true,
 
+  // Git
+  "git.autofetch": true,
+  "git.confirmSync": false,
+
+  "security.workspace.trust.untrustedFiles": "open",
+
+  // No AI: Copilot, chat, agents, MCP, AI search
   "chat.disableAIFeatures": true,
+  "chat.agent.enabled": false,
+  "chat.mcp.access": "none",
+  "chat.viewSessions.enabled": false,
+  "chat.agentsWindowBanner.enabled": false,
+  "github.copilot.enable": { "*": false },
+  "workbench.settings.showAISearchToggle": false,
+  "search.searchView.semanticSearchBehavior": "manual",
 
   // Extensions
-  "shellcheck.executablePath": "/usr/bin/shellcheck",
+  "shellcheck.executablePath": "{{ if eq .chezmoi.os "darwin" }}/opt/homebrew/bin/shellcheck{{ else }}/usr/bin/shellcheck{{ end }}",
   "sqltools.useNodeRuntime": true
 }

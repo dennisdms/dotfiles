@@ -1,0 +1,14 @@
+#!/bin/sh
+# Merges the managed key bindings into herdr-app's keys.json, keeping the rest of the person's keys.
+set -eu
+
+case "$(uname)" in
+  Darwin) mod=cmd ;;
+  *) mod=ctrl-shift ;;
+esac
+
+current=$(cat)
+# No keys.json yet: let herdr-app write its defaults first.
+[ -n "$current" ] || exit 0
+
+printf '%s\n' "$current" | jq --arg mod "$mod" '.global["\($mod)-e"] = "mod.open:vscode"'

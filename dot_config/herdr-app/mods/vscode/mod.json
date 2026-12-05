@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "VS Code",
+  "palette": [{ "title": "Open in VS Code", "command": "mod.open", "args": { "name": "vscode" }, "words": "editor code worktree" }]
+}
